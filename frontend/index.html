@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Cloud Lab</title>
+    <!-- Prevent flash of wrong theme before React hydrates -->
+    <script>
+      (function() {
+        try {
+          var stored = localStorage.getItem('acl_theme');
+          var theme = stored || 'dark';
+
+          // Check automatic eye protection schedule
+          var autoEye = localStorage.getItem('acl_auto_eye') === 'true';
+          if (autoEye) {
+            var start = localStorage.getItem('acl_auto_eye_start') || '20:00';
+            var end = localStorage.getItem('acl_auto_eye_end') || '07:00';
+            var now = new Date();
+            var timeStr = ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2);
+            var inRange = false;
+            if (start > end) {
+              inRange = timeStr >= start || timeStr < end;
+            } else {
+              inRange = timeStr >= start && timeStr < end;
+            }
+            if (inRange) {
+              document.documentElement.setAttribute('data-theme', 'eye');
+              return;
+            }
+          }
+
+          if (theme === 'system') {
+            var mql = window.matchMedia('(prefers-color-scheme: dark)');
+            theme = mql.matches ? 'dark' : 'light';
+          }
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
